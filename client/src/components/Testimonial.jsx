@@ -41,10 +41,10 @@ const Testimonial = () => {
     ]
 
     return (
-        <div className='px-4 sm:px-20 xl:px-32 py-24'>
+        <div className='px-4 sm:px-8 xl:px-32 py-16 sm:py-24'>
             {/* Section headline and description */}
             <div className='text-center'>
-                <h2 className='text-slate-700 text-[42px] font-semibold'>Loved by Creators</h2>
+                <h2 className='text-slate-700 text-3xl sm:text-[42px] font-semibold'>Loved by Creators</h2>
                 <p className='text-gray-500 max-w-lg mx-auto'>Don't just take our word for it. Here's what our users are saying.</p>
             </div>
 
@@ -55,9 +55,9 @@ const Testimonial = () => {
               - This logic allows us to visually represent ratings out of 5 in a dynamic way.
               - The rest of the card displays the testimonial's content, and user info.
             */}
-            <div className='flex flex-wrap mt-10 justify-center'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10 max-w-6xl mx-auto'>
                 {dummyTestimonialData.map((testimonial, index) => (
-                    <div key={index} className='p-8 m-4 max-w-xs rounded-lg bg-[#FDFDFE] shadow-lg border border-gray-100 hover:-translate-y-1 transition duration-300 cursor-pointer'>
+                    <div key={index} className='p-6 sm:p-8 w-full rounded-lg bg-[#FDFDFE] shadow-lg border border-gray-100 hover:-translate-y-1 transition duration-300 cursor-pointer'>
                         {/* Star rating: filled or dull star icons based on testimonial.rating */}
                         <div className="flex items-center gap-1">
                             {Array(5).fill(0).map((_, img) => (

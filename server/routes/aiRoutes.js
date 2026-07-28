@@ -3,7 +3,7 @@
 
 import express from 'express';
 import { auth } from '../middlewares/auth.js';
-import { generateArticle, generateBlogTitle, generateImage, removeImageBackground, removeImageObject, resumeReview } from '../controllers/aiController.js';
+import { generateArticle, generateBlogTitle, generateImage, resumeReview } from '../controllers/aiController.js';
 import { upload } from '../configs/multer.js';
 
 
@@ -16,10 +16,6 @@ aiRouter.post('/generate-blog-title', auth, generateBlogTitle);
 // Route to generate an image using AI (premium users only)
 aiRouter.post('/generate-image', auth, generateImage);
 
-aiRouter.post('/remove-image-background', upload.single('image'), auth, removeImageBackground);
-
-aiRouter.post('/remove-image-object', upload.single('image'), auth, removeImageObject);
-
-aiRouter.post('/resume-review', upload.single('resume'), auth, resumeReview);
+aiRouter.post('/resume-review', auth, upload.single('resume'), resumeReview);
 
 export default aiRouter;

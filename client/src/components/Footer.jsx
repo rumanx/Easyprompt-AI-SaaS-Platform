@@ -35,7 +35,7 @@ const Footer = () => {
           </p>
         </div>
         {/* Company navigation links and newsletter form */}
-        <div className="flex-1 flex items-start md:justify-end gap-20">
+        <div className="flex-1 flex flex-col sm:flex-row items-start md:justify-end gap-10 sm:gap-16 lg:gap-20">
           {/*
             Company navigation links: clicking scrolls to top and navigates home (can be customized)
             All links currently navigate to the homepage and scroll to the top smoothly.
@@ -103,13 +103,13 @@ const Footer = () => {
                 The latest news, articles, and resources, sent to your inbox
                 weekly.
               </p>
-              <div className="flex items-center gap-2 pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-4">
                 <input
                   className="border border-gray-500/30 placeholder-gray-500 focus:ring-2 ring-indigo-600 outline-none w-full max-w-64 h-9 rounded px-2"
                   type="email"
                   placeholder="Enter your email"
                 />
-                <button className="bg-primary w-24 h-9 text-white rounded cursor-pointer">
+                <button className="bg-primary w-full sm:w-24 h-9 text-white rounded cursor-pointer">
                   Subscribe
                 </button>
               </div>

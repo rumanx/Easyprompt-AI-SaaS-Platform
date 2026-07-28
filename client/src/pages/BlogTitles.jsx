@@ -75,7 +75,7 @@ const BlogTitles = () => {
   };
 
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
+    <div className="h-full overflow-y-auto p-4 sm:p-6 lg:p-8 flex items-start flex-wrap gap-4 text-slate-700">
       {/* Left column: Input form for blog title generation */}
       <form
         onSubmit={onSubmitHandler}

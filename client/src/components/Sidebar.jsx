@@ -1,6 +1,7 @@
 import React from 'react'
-import { Eraser, FileText, Hash, House, Image, Scissors, SquarePen, Users } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { FileText, Hash, House, Image, LogOut, SquarePen, Users } from 'lucide-react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { assets } from '../assets/assets'
 
 
 // navItems is an array of objects, each representing a navigation link in the sidebar.
@@ -14,25 +15,13 @@ const navItems = [
   { to: '/ai/write-article', label: 'Write Article', Icon: SquarePen },
   { to: '/ai/blog-titles', label: 'Blog Titles', Icon: Hash },
   { to: '/ai/generate-images', label: 'Generate Images', Icon: Image },
-  { to: '/ai/remove-background', label: 'Remove Background', Icon: Eraser },
-  { to: '/ai/remove-object', label: 'Remove Object', Icon: Scissors },
   { to: '/ai/review-resume', label: 'Review Resume', Icon: FileText },
   { to: '/ai/community', label: 'Community', Icon: Users },
 ]
 
 
 const Sidebar = ({sidebar, setSidebar}) => {
-    /*
-      Sidebar component displays the vertical navigation menu for the app.
-      LOGIC EXPLANATION:
-      - Receives sidebar (boolean) and setSidebar (function) as props to control sidebar visibility (for mobile responsiveness).
-      - Renders a list of navigation links using navItems. For each item:
-          - NavLink from react-router-dom is used for navigation and to highlight the active link.
-          - When a link is clicked, setSidebar(false) closes the sidebar (on mobile).
-          - The className is dynamically set based on whether the link is active, changing its style.
-      - At the bottom, shows an anonymous access message.
-      - The sidebar slides in/out on mobile using Tailwind classes and the sidebar prop.
-    */
+    const navigate = useNavigate()
 
     return (
         <div className={`w-60 sm:w-60 md:w-60 lg:w-60 bg-white border-r border-gray-200 flex flex-col justify-between items-center h-full overflow-y-auto 
@@ -40,8 +29,12 @@ const Sidebar = ({sidebar, setSidebar}) => {
             max-md:fixed max-md:top-0 max-md:left-0 max-md:h-screen max-md:z-50 max-md:w-64
             ${sidebar ? 'translate-x-0' : 'max-md:-translate-x-full'} 
             transition-all duration-300 ease-in-out`}>
-            <div className='my-7 w-full'>
-                <div className='px-4 md:px-6 mt-5 text-sm text-gray-600 font-medium'>
+            <div className='w-full pt-6'>
+                <div className='flex flex-col items-center px-4 pb-5 border-b border-gray-100'>
+                    <img src={assets.profile_img_1} alt="User profile" className='w-14 h-14 rounded-full object-cover' />
+                    <p className='mt-2 text-sm font-medium text-gray-800'>Soumyadip Patra</p>
+                </div>
+                <div className='px-4 md:px-6 mt-4 text-sm text-gray-600 font-medium'>
                     {navItems.map((item)=>(
                         <NavLink
                             key={item.to}
@@ -66,10 +59,23 @@ const Sidebar = ({sidebar, setSidebar}) => {
                 </div>
             </div>  
 
-            {/* User profile and logout section at the bottom */}
-            <div className='w-full border-t border-gray-200 p-3 md:p-4 px-4 md:px-7'>
-                <div className='text-xs text-gray-500 text-center'>
-                    Anonymous access is enabled. No login or user profile is required.
+            <div className='w-full border-t border-gray-200 p-3 md:p-4 px-4 md:px-5'>
+                <div className='flex items-center justify-between gap-2'>
+                    <div className='flex items-center gap-2 min-w-0'>
+                        <img src={assets.profile_img_1} alt="User profile" className='w-9 h-9 rounded-full object-cover shrink-0' />
+                        <div className='min-w-0'>
+                            <p className='text-sm font-medium text-gray-800 truncate'>Soumyadip Patra</p>
+                            <p className='text-xs text-gray-500'>Premium Plan</p>
+                        </div>
+                    </div>
+                    <button
+                        type='button'
+                        onClick={() => navigate('/')}
+                        className='p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition'
+                        aria-label='Logout'
+                    >
+                        <LogOut className='w-4 h-4' />
+                    </button>
                 </div>
             </div>
         </div>

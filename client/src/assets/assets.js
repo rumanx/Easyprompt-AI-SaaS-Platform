@@ -8,7 +8,7 @@ import profile_img_1 from "./profile_img_1.png";
 import arrow_icon from "./arrow_icon.svg";
 
 // Importing icon components from lucide-react library
-import { SquarePen, Hash, Image, Eraser, Scissors, FileText } from 'lucide-react'
+import { SquarePen, Hash, Image, FileText } from 'lucide-react'
 
 // Importing AI-generated image assets
 import ai_gen_img_1 from "./ai_gen_img_1.png";
@@ -48,20 +48,6 @@ export const AiToolsData = [
         Icon: Image,
         bg: { from: '#20C363', to: '#11B97E' },
         path: '/ai/generate-images'
-    },
-    {
-        title: 'Background Removal',
-        description: 'Effortlessly remove backgrounds from your images with our AI-driven tool.',
-        Icon: Eraser,
-        bg: { from: '#F76C1C', to: '#F04A3C' },
-        path: '/ai/remove-background'
-    },
-    {
-        title: 'Object Removal',
-        description: 'Remove unwanted objects from your images seamlessly with our AI object removal tool.',
-        Icon: Scissors,
-        bg: { from: '#5C6AF1', to: '#427DF5' },
-        path: '/ai/remove-object'
     },
     {
         title: 'Resume Reviewer',

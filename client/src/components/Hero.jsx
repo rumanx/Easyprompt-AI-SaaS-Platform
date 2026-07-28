@@ -20,7 +20,7 @@ const Hero = () => {
   */
   return (
     <div
-      className="px-4 sm:px-20 xl:px-32 relative inline-flex flex-col w-full justify-center bg-[url(/gradientBackground.png)] bg-cover bg-no-repeat min-h-screen"
+      className="px-4 pt-24 pb-16 sm:px-8 sm:pt-28 xl:px-32 relative flex flex-col w-full justify-center bg-[url(/gradientBackground.png)] bg-cover bg-no-repeat min-h-screen"
     >
       {/*
         Headline and description area:
@@ -65,7 +65,7 @@ const Hero = () => {
         - This helps build credibility for new visitors.
         - The layout centers the image and text, and uses a subtle color.
       */}
-      <div className="flex items-center gap-4 mt-8 mx-auto text-gray-600">
+      <div className="flex items-center justify-center gap-3 mt-8 mx-auto text-sm sm:text-base text-gray-600">
         <img src={assets.user_group} alt="" className="h-8" /> Trusted by 10k+
         users
       </div>

@@ -1,8 +1,7 @@
-// Import and configure OpenAI, database, axios, and Cloudinary for AI and image operations
+// Import and configure OpenAI, database, and axios for AI operations
 import OpenAI from "openai";
 import sql from "../configs/db.js";
 import axios from "axios";
-import {v2 as cloudinary} from "cloudinary";
 import fs from "fs";
 import pdf from "pdf-parse/lib/pdf-parse.js";
 
@@ -137,15 +136,13 @@ export const generateBlogTitle = async (req, res) => {
 }
 
 
-// This function lets premium users generate an image using an external AI image API (ClipDrop),
-// uploads the generated image to Cloudinary, and saves the image URL in the database.
+// This function generates an image using ClipDrop and stores the result directly.
 // Steps:
 // 1. Check if the user is premium (only premium users can use this)
 // 2. Send the prompt to the ClipDrop API to generate an image
 // 3. Convert the image data to base64 format
-// 4. Upload the image to Cloudinary and get the image URL
-// 5. Save the image URL in the database
-// 6. Return the image URL to the client
+// 4. Save the image data in the database
+// 5. Return the image to the client
 export const generateImage = async (req, res) => {
     try {
         const userId = req.userId || 'anonymous';
@@ -169,21 +166,19 @@ export const generateImage = async (req, res) => {
             responseType: 'arraybuffer',
         })
 
-        // Convert the image data to base64 so Cloudinary can accept it
+        // Use a data URL so no third-party image hosting service is required.
         const base64Image = `data:image/png;base64,${Buffer.from(data, 'binary').toString('base64')}`;
-        // Upload the image to Cloudinary and get the URL
-        const {secure_url} = await cloudinary.uploader.upload(base64Image)
 
-        // Save the image URL to the database
+        // Save the generated image directly to the database.
         await sql`
             INSERT INTO creations (user_id, prompt, content, type, publish)
-            VALUES (${userId}, ${prompt}, ${secure_url}, 'image', ${publish ?? false})
+            VALUES (${userId}, ${prompt}, ${base64Image}, 'image', ${publish ?? false})
         `;
 
         // Send the image URL back to the client
         res.json({
             success: true,
-            content: secure_url
+            content: base64Image
         });
 
     } catch (error) {
@@ -194,117 +189,6 @@ export const generateImage = async (req, res) => {
         });
     }
 }
-
-
-
-// This function removes the background from an uploaded image using Cloudinary's background removal feature.
-// Only premium users can use this feature.
-export const removeImageBackground = async (req, res) => {
-    try {
-        const userId = req.userId || 'anonymous'; // Get the user's ID from the request
-        const image = req.file;    // Get the uploaded image file
-        const plan = req.plan;       // Get the user's plan (free or premium)
-
-        // Only premium users can generate images
-        // Only premium users can generate images
-        if (plan !== 'premium') {
-            return res.json({
-                success: false,
-                message: "Free users cannot generate images. Upgrade to premium for this feature."
-            });
-        }
-
-        
-
-        // Upload the image to Cloudinary and apply background removal transformation
-        const {secure_url} = await cloudinary.uploader.upload(image.path, {
-            transformation: [
-                {
-                    effect: "background_removal",
-                    background_removal: "remove_the_background"
-                }
-            ]
-        })
-
-        // Save the new image URL in the database
-        await sql`
-            INSERT INTO creations (user_id, prompt, content, type)
-            VALUES (${userId}, 'Remove Background from image', ${secure_url}, 'image')
-        `;
-
-        // Send the image URL back to the client
-        // Send the new image URL back to the client
-        res.json({
-            success: true,
-            content: secure_url
-        });
-
-    } catch (error) {
-        console.log(error.message);
-        res.json({
-            success: false,
-            message: error.message
-        });
-    }
-}
-
-
-// This function removes a specified object from an uploaded image using Cloudinary's generative removal feature.
-// Only premium users can use this feature.
-export const removeImageObject = async (req, res) => {
-    try {
-        const userId = req.userId || 'anonymous'; // Get the user's ID from the request
-        const { object } = req.body; // Get the object to remove from the request body
-        const image = req.file;    // Get the uploaded image file
-        const plan = req.plan;       // Get the user's plan (free or premium)
-
-        // Only premium users can use this feature
-        if (plan !== 'premium') {
-            return res.json({
-                success: false,
-                message: "Free users cannot use this feature. Upgrade to premium for object removal."
-            });
-        }
-
-
-        
-
-        // Upload the image to Cloudinary and get its public ID
-        const {public_id} = await cloudinary.uploader.upload(image.path)
-
-        // Generate a new image URL with the specified object removed using Cloudinary's AI-powered generative removal
-        const imageURL = cloudinary.url(public_id, {
-            transformation: [
-                {
-                    effect: `gen_remove:prompt_${object}`, // Correct syntax for generative removal with prompt
-                }
-            ],
-            resource_type: 'image',
-        })
-
-        // Save the new image URL in the database
-        await sql`
-            INSERT INTO creations (user_id, prompt, content, type)
-            VALUES (${userId}, ${`Removed ${object} from image`}, ${imageURL}, 'image')
-        `;
-
-        // Send the image URL back to the client
-        // Send the new image URL back to the client
-        res.json({
-            success: true,
-            content: imageURL
-        });
-
-    } catch (error) {
-        console.log(error.message);
-        res.json({
-            success: false,
-            message: error.message
-        });
-    }
-}
-
-
 
 
 
@@ -316,12 +200,15 @@ export const resumeReview = async (req, res) => {
         const resume = req.file;   // Get the uploaded resume file
         const plan = req.plan;       // Get the user's plan (free or premium)
 
-        // Only premium users can generate images
+        if (!resume || resume.mimetype !== 'application/pdf') {
+            return res.status(400).json({ success: false, message: 'Please upload a PDF resume.' });
+        }
+
         // Only premium users can use this feature
         if (plan !== 'premium') {
             return res.json({
                 success: false,
-                message: "Free users cannot generate images. Upgrade to premium for this feature."
+                message: "Free users cannot use this feature. Upgrade to premium for resume review."
             });
         }
 

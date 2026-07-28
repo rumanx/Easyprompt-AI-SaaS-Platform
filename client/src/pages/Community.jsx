@@ -210,7 +210,7 @@ const Community = () => {
         }
       `}</style>
       
-      <div className='flex-1 h-full flex flex-col gap-4 p-6'>
+      <div className='flex-1 h-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 lg:p-8'>
       {/* Page header with icon and title */}
       <div className='flex items-center gap-3'>
         <Users className='w-6 h-6 text-[#4A7AFF]' />
@@ -218,15 +218,15 @@ const Community = () => {
       </div>
       
       {/* Scrollable container for creation gallery */}
-      <div className='bg-white h-full w-full rounded-xl overflow-y-scroll '>
+      <div className='bg-white h-full w-full rounded-xl overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 content-start'>
         {/* Map through creations array to render each creation as an image card */}
         {creations.map((creation, index) => (
-          <div key={index} className='relative group inline-block pl-3 pt-3 w-full sm:max-w-1/2 lg:max-w-1/3'>
+          <div key={index} className='relative group min-w-0'>
             {/* Main creation image (content contains the image URL for published images) */}
-            <img src={creation.content} alt="" className='w-full h-full object-cover rounded-lg' />
+            <img src={creation.content} alt="" className='w-full aspect-square object-cover rounded-lg' />
 
             {/* Download button: positioned at top-right corner */}
-            <div className='absolute top-5 right-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10'>
+            <div className='absolute top-2 right-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 z-10'>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -244,9 +244,9 @@ const Community = () => {
               - Normally positioned at bottom-right showing only like count
               - On hover: spans full image with dark gradient, shows prompt text
             */}
-            <div className='absolute bottom-0 top-0 right-0 left-3 flex flex-col justify-end p-3 group-hover:bg-gradient-to-b from-transparent to-black/80 text-white rounded-lg'>
+            <div className='absolute inset-0 flex flex-col justify-end p-3 sm:group-hover:bg-gradient-to-b from-transparent to-black/80 text-white rounded-lg'>
               {/* Prompt text: hidden by default, shows on hover with expandable functionality */}
-              <div className='text-sm hidden group-hover:block mb-2'>
+              <div className='text-sm hidden sm:group-hover:block mb-2'>
                 <div className='flex items-start justify-between gap-2'>
                   <div className='cursor-pointer flex-1' onClick={(e) => togglePromptExpansion(creation.id, e)}>
                     <p className='break-words'>

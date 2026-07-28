@@ -1,13 +1,12 @@
 import dotenv from 'dotenv';
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
 
 dotenv.config();
 
 if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL is not defined. Please add it to server/.env or your environment.');
+  throw new Error('DATABASE_URL is not defined in server/.env');
 }
 
-const sql = neon(process.env.DATABASE_URL);
+const sql = postgres(process.env.DATABASE_URL);
 
 export default sql;
-

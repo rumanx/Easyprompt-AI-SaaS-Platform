@@ -39,9 +39,9 @@ const Layout = () => {
 
   return (
     /* Main app layout: fixed height container with header and content area */
-    <div className='flex flex-col h-screen overflow-hidden'>
+    <div className='flex flex-col h-[100dvh] overflow-hidden'>
       {/* Top navigation bar: logo on left, mobile menu toggle on right */}
-      <nav className='w-full px-8 min-h-14 flex items-center justify-between border-b border-gray-200'>
+      <nav className='w-full shrink-0 px-4 sm:px-8 min-h-14 flex items-center justify-between border-b border-gray-200 bg-white'>
         {/* Logo: clickable, navigates to home page */}
         <img className='cursor-pointer w-32 sm:w-44' src={assets.logo} alt="" onClick={() => navigate('/')}/>
         {/* 
@@ -55,11 +55,12 @@ const Layout = () => {
       </nav>
 
       {/* Main content area: sidebar on left, page content on right */}
-      <div className='flex flex-1 overflow-hidden'>
+      <div className='flex flex-1 min-h-0 overflow-hidden'>
         {/* Sidebar component: receives sidebar state and setter function as props */}
         <Sidebar sidebar={sidebar} setSidebar={setSidebar} />
         {/* Main content area: where child routes render via Outlet */}
-        <div className='flex-1 bg-[#F4F7FB] overflow-y-auto'>
+        {sidebar && <button type='button' aria-label='Close navigation menu' onClick={() => setSidebar(false)} className='fixed inset-0 z-40 bg-black/30 md:hidden' />}
+        <div className='flex-1 min-w-0 bg-[#F4F7FB] overflow-y-auto'>
           {/* Outlet renders the current route's component (Dashboard, WriteArticle, etc.) */}
           <Outlet />
         </div>

@@ -89,16 +89,16 @@ const CreationsItem = ({item, isExpanded, onToggle}) => {
     return (
         <div onClick={onToggle} className='p-4 max-w-5xl text-sm bg-white border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 hover:shadow-lg hover:border-black-300'>
             {/* Header section: always visible, shows prompt, metadata, and type badge */}
-            <div className='flex items-center justify-between gap-4'>
+            <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
                 {/* Left side: prompt text and metadata (type and creation date) */}
-                <div>
+                <div className='min-w-0'>
                     {/* The original prompt/question that was given to the AI */}
-                    <h2>{item.prompt}</h2>
+                    <h2 className='break-words'>{item.prompt}</h2>
                     {/* Shows content type and formatted creation date */}
                     <p className='text-gray-500'>{item.type} - {new Date(item.created_at).toLocaleDateString()}</p>
                 </div>
                 {/* Right side: type badge button (visual indicator of content type) */}
-                <button className='bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] px-4 py-1 rounded-full'>{item.type}</button>
+                <button className='self-start sm:self-auto shrink-0 bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] px-4 py-1 rounded-full'>{item.type}</button>
             </div>
 
             {/* 

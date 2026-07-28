@@ -83,11 +83,11 @@ const Dashboard = () => {
   }, [])
 
   return (
-    <div className='w-full p-6'>
+    <div className='w-full p-4 sm:p-6 lg:p-8'>
       {/* Statistics cards section: shows key metrics in card format */}
       <div className='flex justify-start gap-4 flex-wrap '>
         {/* Total Creations Card: displays count of user's total AI-generated content */}
-        <div className='flex justify-between items-center w-72 p-4 px-6 bg-white rounded-xl border border-gray-200 '>
+        <div className='flex justify-between items-center w-full sm:w-72 p-4 px-6 bg-white rounded-xl border border-gray-200 '>
           {/* Left side: metric label and value */}
           <div className='text-slate-600'>
             <p className='text-sm'>Total Creations</p>
@@ -100,7 +100,7 @@ const Dashboard = () => {
           </div>
         </div>
         {/* Active Plan Card: shows user's subscription status */}
-        <div className='flex justify-between items-center w-72 p-4 px-6 bg-white rounded-xl border border-gray-200 '>
+        <div className='flex justify-between items-center w-full sm:w-72 p-4 px-6 bg-white rounded-xl border border-gray-200 '>
           {/* Left side: plan label and plan name */}
           <div className='text-slate-600'>
             <p className='text-sm'>Active Plan</p>
@@ -140,7 +140,7 @@ const Dashboard = () => {
             - Dynamic list updates when creations state changes from API responses
           */
           <div className='flex justify-center w-full'>
-            <div className='w-4/5 space-y-3'>
+            <div className='w-full max-w-5xl sm:w-4/5 space-y-3'>
               <p className='mt-6 mb-4'>Recent Creations</p>
               {/* 
                 Map function iterates through visibleCreations array and renders CreationsItem component for each

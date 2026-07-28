@@ -92,7 +92,7 @@ const GenerateImages = () => {
     setLoading(false); // Hide loading spinner after processing
   };
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
+    <div className="h-full overflow-y-auto p-4 sm:p-6 lg:p-8 flex items-start flex-wrap gap-4 text-slate-700">
       {/* Left column: Image generation form with input controls */}
       <form
         onSubmit={onSubmitHandler}
@@ -205,8 +205,8 @@ const GenerateImages = () => {
         </div>
           ) : (
             /* Generated image display with full width and height */
-            <div className='mt-3 h-full'>
-              <img src={content} alt="img" className='w-full h-full'/>
+            <div className='mt-3 flex-1 min-h-0'>
+              <img src={content} alt="img" className='w-full h-full object-contain'/>
             </div>
           )
         }
